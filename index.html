@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>إهداء لك</title>
+<meta name="claude:search" content="صفحة إهداء عربية بلون سماوي. يدخل الزائر كلمة مرور ثم يمر بحوار قصير ويقرأ رسالة. صاحب الصفحة يعدل النصوص من لوحة تحكم.">
+<style>
+:root{color-scheme:light;--ink:#123f56;--deep:#1f7fa8;--paper:#fbfeff;--line:#bfe4f3;--bg:#8fd6f5;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:60px 18px 30px;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(ellipse 60% 22% at 15% 12%,#fff9,transparent 70%),radial-gradient(ellipse 55% 18% at 88% 80%,#fff8,transparent 70%),linear-gradient(var(--bg),color-mix(in srgb,var(--bg),#fff 75%)) fixed}
+main{width:min(100%,620px);background:var(--paper);border-radius:6px 6px 26px 26px;padding:0 24px 30px;text-align:center;box-shadow:0 22px 50px #14618633}
+.flap{height:74px;margin:0 -24px 30px;background:#d6f0fb;clip-path:polygon(0 0,100% 0,50% 100%)}
+.seal{width:52px;height:52px;margin:-58px auto 18px;position:relative;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px #12486055}
+h1{font-size:30px;line-height:1.6;margin:0 0 8px}
+p,h1{white-space:pre-wrap;overflow-wrap:anywhere}
+p{line-height:1.9}
+.photo{display:block;margin:0 auto;max-width:100%;max-height:360px;filter:drop-shadow(0 10px 10px #12486040);transform-origin:bottom;animation:talk 3s ease-in-out infinite}
+.photo:not([hidden])+h1{position:relative;font-size:23px;background:#d6f0fb;border-radius:22px;padding:14px;margin:16px 0}
+.photo:not([hidden])+h1::before{content:"";position:absolute;bottom:100%;left:calc(50% - 12px);border:12px solid transparent;border-bottom-color:#d6f0fb}
+main{animation:rise .8s ease-out}
+section:not([hidden]){animation:rise .5s ease-out}
+.seal{animation:beat 1.8s ease-in-out infinite}
+button{transition:transform .15s}
+button:hover{transform:translateY(-3px)}
+button:active{transform:scale(.95)}
+.heart{position:fixed;bottom:-40px;pointer-events:none;color:var(--deep);animation:fly 4s ease-in forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes talk{50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes beat{50%{transform:scale(1.15)}}
+@keyframes fly{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+input,textarea{display:block;width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin:6px 0 14px}
+textarea{min-height:80px;resize:vertical}
+#f_message{min-height:170px}
+label{display:block;text-align:start;font-weight:700;font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:12px 28px;margin:6px 4px;background:var(--deep);color:#fff;cursor:pointer}
+button.alt{background:#dff3fc;color:var(--ink)}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #0b5b7e;outline-offset:2px}
+#letter,.letter{text-align:start;font-size:18px;line-height:2.3;background:repeating-linear-gradient(transparent 0 40px,#d6f0fb 40px 41px)}
+.note{color:#a3324d;min-height:24px;font-size:14px;margin:6px 0}
+input[type=color]{height:48px;padding:4px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="flap"></div><div class="seal" aria-hidden="true" data-t="icon"></div>
+<section id="login">
+<h1 data-t="loginTitle"></h1>
+<p data-t="loginText"></p>
+<input id="pass" type="password" inputmode="numeric" autocomplete="off" aria-label="كلمة المرور">
+<button id="enter" data-t="enterBtn" disabled></button>
+<p class="note" id="err" role="alert">لحظة…</p>
+<button class="alt" id="toAdmin" hidden>لوحة التحكم</button>
+</section>
+<section id="ask" hidden>
+<img class="photo" alt="Kendrick Lamar" hidden>
+<h1 data-t="question"></h1>
+<button data-go="second" data-t="yesBtn"></button><button class="alt" data-go="no" data-t="noBtn"></button>
+</section>
+<section id="no" hidden>
+<img class="photo" alt="Kendrick Lamar" hidden>
+<h1 data-t="reject"></h1>
+<button id="back" data-t="backBtn"></button>
+</section>
+<section id="second" hidden>
+<img class="photo" alt="Kendrick Lamar" hidden>
+<h1 data-t="second"></h1>
+<button id="read" data-t="readBtn"></button>
+</section>
+<section id="gift" hidden>
+<h1 data-t="title"></h1>
+<p id="letter" data-t="message"></p>
+<div id="moreOut"></div>
+<audio id="player" controls loop hidden style="width:100%"></audio>
+<button class="alt" id="restart" data-t="restartBtn"></button>
+</section>
+<section id="gate" hidden>
+<h1>دخول الإدارة</h1>
+<input id="adminPass" type="password" autocomplete="off" aria-label="كلمة مرور الإدارة">
+<button id="adminEnter">دخول</button><button class="alt" data-go="login">رجوع</button>
+<p class="note" id="adminErr" role="alert"></p>
+</section>
+<section id="admin" hidden>
+<h1>لوحة التحكم</h1>
+<button class="alt" id="addMsg">+ إضافة رسالة</button>
+<div id="msgs"></div>
+<div id="fields"></div>
+<label>لون الخلفية<input id="f_bgColor" type="color"></label>
+<label>لون الأزرار<input id="f_btnColor" type="color"></label>
+<label>صورة الخلفية<input id="bgFile" type="file" accept="image/*"></label>
+<button class="alt" id="noBg">حذف صورة الخلفية</button>
+<label>صورة Kendrick Lamar<input id="file" type="file" accept="image/*"></label>
+<button class="alt" id="noPhoto">حذف الصورة</button>
+<label>صوت يشتغل مع الرسالة (أقل من 5 ميجا)<input id="audioFile" type="file" accept="audio/*"></label>
+<button class="alt" id="noAudio">حذف الصوت</button>
+<button id="save">حفظ التعديلات</button><button class="alt" id="preview">معاينة</button>
+<p class="note" id="status" role="status"></p>
+</section>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+// ===== عبّي هالسطرين =====
+const CONFIG={apiKey:"AIzaSyBM0f7pj_YHtzcSbVxrsd5my1myyNeH60I",authDomain:"maseeg-gift.firebaseapp.com",projectId:"maseeg-gift"};
+const OWNER_EMAIL="faresmugren@gmail.com";
+// ========================
+const $=id=>document.getElementById(id);
+const L=[
+["message","رسالة الإهداء",""],["password","كلمة مرور الزائرة","0627"],
+["icon","رمز الختم","♥"],["loginTitle","عنوان الدخول","عندك إهداء"],["loginText","نص الدخول","اكتبي كلمة المرور عشان تفتحينه"],["enterBtn","زر الدخول","دخول"],["wrong","رسالة الخطأ","كلمة المرور غلط، جربي مرة ثانية."],
+["question","السؤال الأول","عندي لك رسالة تبين تقرينها؟"],["yesBtn","زر القبول","قبول"],["noBtn","زر الرفض","رفض"],["reject","الرد عند الرفض","طيب اقريها ما راح يضرك شي"],["backBtn","زر الرجوع","رجوع"],
+["second","الحوار الثاني","فيه شخص حاب يعطيك رسالة"],["readBtn","زر القراءة","قراءة الرسالة"],["title","عنوان صفحة الرسالة","رسالة لك"],["restartBtn","زر البداية","من البداية"]];
+const FIELDS=[...L.map(x=>x[0]),"bgColor","btnColor"];
+let S={...Object.fromEntries(L.map(x=>[x[0],x[2]])),bgColor:"#8fd6f5",btnColor:"#1f7fa8",photo:""},bg="",newBg="",bgRef=null;
+L.forEach(([k,n])=>{const l=document.createElement("label"),i=document.createElement(k==="message"?"textarea":"input");i.id="f_"+k;l.append(n,i);$("fields").append(l)});
+let ref=null,photo="";
+const digits=v=>v.trim().replace(/[٠-٩۰-۹]/g,d=>d.charCodeAt(0)&15);
+function render(){
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=S[e.dataset.t]);
+  if(!S.message)$("letter").textContent="الرسالة ما انكتبت للحين.";
+  $("moreOut").replaceChildren(...(S.more||[]).map(m=>{const p=document.createElement("p");p.className="letter";p.textContent=m;return p}));
+  const st=document.documentElement.style;st.setProperty("--bg",S.bgColor);st.setProperty("--deep",S.btnColor);
+  document.body.style.background=bg?`url("${bg}") center/cover fixed`:"";
+  document.querySelectorAll(".photo").forEach(i=>{i.hidden=!S.photo;if(S.photo)i.src=S.photo});
+}
+function addMsg(text){
+  const box=document.createElement("div"),t=document.createElement("textarea"),d=document.createElement("button");
+  t.value=text;t.setAttribute("aria-label","رسالة إضافية");t.placeholder="رسالة إضافية";
+  d.className="alt";d.textContent="حذف هذي الرسالة";d.onclick=()=>box.remove();
+  box.append(t,d);$("msgs").append(box);
+}
+$("addMsg").onclick=()=>addMsg("");
+let DB=null,audio="",newAudio="";
+function show(id){
+  if(id!=="gift")$("player").pause();document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==id)}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+function hearts(){
+  for(let i=0;i<24;i++){
+    const h=document.createElement("span");h.className="heart";h.textContent="♥";h.setAttribute("aria-hidden","true");
+    h.style.cssText=`left:${Math.random()*95}%;font-size:${16+Math.random()*24}px;animation-delay:${Math.random()*2}s`;
+    h.onanimationend=()=>h.remove();document.body.append(h);
+  }
+}
+$("read").onclick=()=>{show("gift");hearts();if(audio)$("player").play().catch(()=>{})};
+$("audioFile").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(f.size>5e6){$("status").textContent="الملف كبير، اختر صوت أقل من 5 ميجا.";e.target.value="";return}
+  const r=new FileReader();
+  r.onload=()=>{newAudio=r.result;$("status").textContent="الصوت جاهز، اضغط حفظ."};
+  r.readAsDataURL(f);
+};
+$("noAudio").onclick=()=>{newAudio="";$("audioFile").value="";$("status").textContent="اضغط حفظ لتأكيد الحذف."};
+function setPlayer(){const p=$("player");p.hidden=!audio;if(audio)p.src=audio;else p.removeAttribute("src")}
+$("back").onclick=()=>show("ask");
+$("enter").onclick=()=>{
+  if(digits($("pass").value)===S.password){$("err").textContent="";render();show("ask")}
+  else $("err").textContent=S.wrong;
+};
+$("pass").onkeydown=e=>{if(e.key==="Enter")$("enter").click()};
+$("restart").onclick=()=>{$("pass").value="";show("login")};
+$("toAdmin").onclick=()=>{$("adminPass").value="";$("adminErr").textContent="";show("gate")};
+$("adminEnter").onclick=async()=>{
+  try{await firebase.auth().signInWithEmailAndPassword(OWNER_EMAIL,$("adminPass").value)}
+  catch{$("adminErr").textContent="كلمة مرور الإدارة غلط.";return}
+  FIELDS.forEach(k=>$("f_"+k).value=S[k]);photo=S.photo;newBg=bg;newAudio=audio;$("msgs").replaceChildren();(S.more||[]).forEach(addMsg);$("status").textContent="";show("admin");
+};
+$("adminPass").onkeydown=e=>{if(e.key==="Enter")$("adminEnter").click()};
+async function shrink(f,max,type="image/jpeg"){
+  const img=await createImageBitmap(f),c=document.createElement("canvas");
+  for(let w=max,out;;w*=.8){
+    const k=Math.min(1,w/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);out=c.toDataURL(type,.75);
+    if(out.length<180000)return out;
+  }
+}
+const pick=(id,max,set,type)=>$(id).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{set(await shrink(f,max,type));$("status").textContent="الصورة جاهزة، اضغط حفظ."}
+  catch{$("status").textContent="ما قدرت أفتح الصورة، جرب JPG أو PNG."}
+};
+pick("file",600,v=>photo=v,"image/webp");pick("bgFile",1400,v=>newBg=v);
+$("noPhoto").onclick=()=>{photo="";$("file").value="";$("status").textContent="اضغط حفظ لتأكيد الحذف."};
+$("noBg").onclick=()=>{newBg="";$("bgFile").value="";$("status").textContent="اضغط حفظ لتأكيد الحذف."};
+$("save").onclick=async()=>{
+  const next={photo};FIELDS.forEach(k=>next[k]=$("f_"+k).value.trim());
+  next.more=[...$("msgs").querySelectorAll("textarea")].map(t=>t.value.trim()).filter(Boolean);
+  next.password=digits(next.password);
+  if(!next.password){$("status").textContent="اكتب كلمة مرور للزائرة.";return}
+  $("save").disabled=true;$("status").textContent="جاري الحفظ…";
+  try{
+    next.audioParts=Math.ceil(newAudio.length/180000);
+    if(newAudio!==audio)for(let i=0;i<next.audioParts;i++)await DB.doc("site/audio"+i).set({data:newAudio.slice(i*180000,(i+1)*180000)});
+    await ref.set(next);if(newAudio!==audio){audio=newAudio;setPlayer()}await bgRef.set({image:newBg});S=next;bg=newBg;render();$("status").textContent="تم الحفظ."}
+  catch{$("status").textContent="ما انحفظ. تأكد من الاتصال وجرب مرة ثانية."}
+  $("save").disabled=false;
+};
+$("preview").onclick=()=>{$("pass").value="";render();show("login")};
+(async()=>{
+  const fail=()=>$("err").textContent="تعذر التحميل. تأكدي من الاتصال وحدّثي الصفحة.";
+  const timer=setTimeout(fail,15000);
+  try{
+    firebase.initializeApp(CONFIG);
+    const db=firebase.firestore();
+    DB=db;ref=db.doc("site/main");bgRef=db.doc("site/bg");
+    const snap=await ref.get();
+    if(snap.exists)S={...S,...snap.data()};
+    const b=await bgRef.get();if(b.exists)bg=b.data().image;
+    let sound="";
+    for(let i=0;i<(S.audioParts||0);i++){const part=await db.doc("site/audio"+i).get();if(part.exists)sound+=part.data().data}
+    audio=sound;setPlayer();
+    clearTimeout(timer);
+    render();$("err").textContent="";$("enter").disabled=false;$("toAdmin").hidden=location.hash!=="#admin";
+  }catch{clearTimeout(timer);fail()}
+})();
+</script>
+</body>
+</html>
